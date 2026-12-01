@@ -32,7 +32,7 @@ export class ReminderSchedulerService {
    * siguiente (incluye atrasados) y los entrega al dispatcher.
    * Público para tests y para dispararlo a mano. No captura excepciones.
    */
-  async processDueReminders(now: Date = new Date('2027-01-28T23:00:00Z')): Promise<number> {
+  async processDueReminders(now: Date = new Date()): Promise<number> {
     const until = startOfNextDay(now, TZ);
     console.log('Until', until);
     const due = await db.orm.public.Reminder.where({
