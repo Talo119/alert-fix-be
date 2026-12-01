@@ -62,7 +62,9 @@ export class WhatsappReminderSender extends ReminderSender {
         template: isConfirmation
           ? this.cfg.confirmationTemplateName
           : this.cfg.templateName,
-        language: this.cfg.templateLang,
+        language: isConfirmation
+          ? this.cfg.confirmationTemplateLang
+          : this.cfg.templateLang,
         bodyParams: [
           client.name,
           formatServiceDate(date, this.timeZone),

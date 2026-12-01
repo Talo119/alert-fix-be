@@ -19,6 +19,7 @@ const cfg: WhatsappConfig = {
   templateName: 'recordatorio_mantenimiento',
   confirmationTemplateName: 'confirmacion_proximo_servicio',
   templateLang: 'es',
+  confirmationTemplateLang: 'es_MX',
   defaultCountryCode: '504',
   appSecret: 'app-secret',
   webhookVerifyToken: 'verify-token',
@@ -105,13 +106,13 @@ describe('WhatsappReminderSender', () => {
       };
     };
 
-    it('usa la plantilla de confirmación y nextServiceDate en {{2}}', async () => {
+    it('usa la plantilla e idioma de confirmación y nextServiceDate en {{2}}', async () => {
       // 10:00 en Tegucigalpa (UTC-6)
       await sender.send(confirmation(new Date('2027-02-25T16:00:00Z')));
       expect(sendTemplate).toHaveBeenCalledWith({
         to: '50499998888',
         template: 'confirmacion_proximo_servicio',
-        language: 'es',
+        language: 'es_MX',
         bodyParams: [
           'Ana López',
           'jueves, 25 de febrero, 10:00 a. m.',

@@ -21,10 +21,21 @@ describe('loadWhatsappConfig', () => {
       templateName: 'recordatorio_mantenimiento',
       confirmationTemplateName: 'confirmacion_proximo_servicio',
       templateLang: 'es',
+      confirmationTemplateLang: 'es',
       defaultCountryCode: '504',
       appSecret: 'app-secret',
       webhookVerifyToken: 'verify-token',
     });
+  });
+
+  it('usa WHATSAPP_CONFIRMATION_TEMPLATE_LANG para la plantilla de confirmación', () => {
+    const cfg = loadWhatsappConfig({
+      ...env,
+      WHATSAPP_TEMPLATE_LANG: 'en_US',
+      WHATSAPP_CONFIRMATION_TEMPLATE_LANG: 'es',
+    });
+    expect(cfg.templateLang).toBe('en_US');
+    expect(cfg.confirmationTemplateLang).toBe('es');
   });
 
   it('falla nombrando las variables que faltan o están vacías', () => {

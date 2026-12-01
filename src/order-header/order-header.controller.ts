@@ -25,9 +25,9 @@ export class OrderHeaderController {
   }
 
   /** Lista las órdenes de mantenimiento. */
-  @Get()
-  findAll() {
-    return this.orderHeaderService.findAll();
+  @Get(':clientId')
+  findAll(@Param('clientId', ParseUUIDPipe) clientId: string) {
+    return this.orderHeaderService.findAll(clientId);
   }
 
   /** Obtiene una orden por id, con sus líneas. */

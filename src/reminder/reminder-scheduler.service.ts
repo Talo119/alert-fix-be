@@ -9,7 +9,7 @@ import { ReminderDispatcher } from './reminder-dispatcher.js';
 import { ReminderStatus } from './reminder-status.js';
 
 export const REMINDERS_CRON_NAME = 'reminders-daily';
-const CRON = process.env.REMINDER_CRON ?? '0 37 16 * * *'; // 6 campos: seg min hora día mes díaSemana
+const CRON = process.env.REMINDER_CRON ?? '0 59 15 * * *'; // 6 campos: seg min hora día mes díaSemana
 const TZ = process.env.REMINDER_TZ ?? 'UTC';
 
 @Injectable()
@@ -32,8 +32,9 @@ export class ReminderSchedulerService {
    * siguiente (incluye atrasados) y los entrega al dispatcher.
    * Público para tests y para dispararlo a mano. No captura excepciones.
    */
-  async processDueReminders(now: Date = new Date()): Promise<number> {
+  async processDueReminders(now: Date = new Date('2027-01-28T23:00:00Z')): Promise<number> {
     const until = startOfNextDay(now, TZ);
+    console.log('Until', until);
     const due = await db.orm.public.Reminder.where({
       status: ReminderStatus.PENDING,
     })

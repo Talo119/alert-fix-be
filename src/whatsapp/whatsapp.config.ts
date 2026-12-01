@@ -8,6 +8,11 @@ export interface WhatsappConfig {
   /** Plantilla de los reminders `CONFIRMATION` (spec 12). */
   confirmationTemplateName: string;
   templateLang: string;
+  /**
+   * Idioma de `confirmationTemplateName`. Opcional: si no se define se usa
+   * `templateLang`. Meta identifica la plantilla por nombre + idioma.
+   */
+  confirmationTemplateLang: string;
   /** Código de país (solo dígitos) que se antepone a números locales. */
   defaultCountryCode: string;
   /** App Secret de la app de Meta: firma de los webhooks (spec 13). */
@@ -26,7 +31,10 @@ const REQUIRED = {
   defaultCountryCode: 'WHATSAPP_DEFAULT_COUNTRY_CODE',
   appSecret: 'WHATSAPP_APP_SECRET',
   webhookVerifyToken: 'WHATSAPP_WEBHOOK_VERIFY_TOKEN',
-} as const satisfies Record<keyof WhatsappConfig, string>;
+} as const satisfies Record<
+  Exclude<keyof WhatsappConfig, 'confirmationTemplateLang'>,
+  string
+>;
 
 /**
  * Lee y valida la configuración de WhatsApp. Lanza si falta alguna variable,
@@ -38,7 +46,7 @@ export function loadWhatsappConfig(
   const missing: string[] = [];
   const cfg = {} as WhatsappConfig;
   for (const [key, name] of Object.entries(REQUIRED) as [
-    keyof WhatsappConfig,
+    keyof typeof REQUIRED,
     string,
   ][]) {
     const value = env[name]?.trim();
@@ -50,6 +58,8 @@ export function loadWhatsappConfig(
       `Configuración de WhatsApp incompleta, faltan: ${missing.join(', ')}`,
     );
   }
+  cfg.confirmationTemplateLang =
+    env.WHATSAPP_CONFIRMATION_TEMPLATE_LANG?.trim() || cfg.templateLang;
   if (!/^\d{1,3}$/.test(cfg.defaultCountryCode)) {
     throw new Error(
       'WHATSAPP_DEFAULT_COUNTRY_CODE debe ser de 1 a 3 dígitos, sin "+"',

@@ -10,6 +10,7 @@ const cfg: WhatsappConfig = {
   templateName: 'recordatorio_mantenimiento',
   confirmationTemplateName: 'confirmacion_proximo_servicio',
   templateLang: 'es',
+  confirmationTemplateLang: 'es',
   defaultCountryCode: '504',
   appSecret: 'app-secret',
   webhookVerifyToken: 'verify-token',

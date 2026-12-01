@@ -25,9 +25,9 @@ export class ServiceController {
   }
 
   /** Lista los servicios activos. */
-  @Get()
-  findAll() {
-    return this.serviceService.findAll();
+  @Get(':companyId')
+  findAll(@Param('companyId', ParseUUIDPipe) companyId: string) {
+    return this.serviceService.findAll(companyId);
   }
 
   /** Obtiene un servicio por id (incluidos los inactivos). */
