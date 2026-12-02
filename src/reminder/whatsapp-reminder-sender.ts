@@ -17,7 +17,8 @@ import type { ReminderWithClient } from './reminder.types.js';
  * Envía el reminder como plantilla de WhatsApp:
  * `{{1}}` nombre del cliente, `{{2}}` fecha del servicio, `{{3}}` mensaje.
  * Los `CONFIRMATION` (spec 12) usan su propia plantilla y `nextServiceDate`,
- * y llevan el botón "Confirmar" con payload `CONFIRM:<reminderId>` (spec 13).
+ * solo con `{{1}}` y `{{2}}` (el texto fijo va en la plantilla), y llevan el
+ * botón "Confirmar" con payload `CONFIRM:<reminderId>` (spec 13).
  */
 @Injectable()
 export class WhatsappReminderSender extends ReminderSender {
@@ -56,6 +57,10 @@ export class WhatsappReminderSender extends ReminderSender {
       );
     }
 
+    // Meta rechaza (#132000) si el número de parámetros no coincide con la plantilla.
+    const bodyParams = [client.name, formatServiceDate(date, this.timeZone)];
+    if (!isConfirmation) bodyParams.push(reminder.message);
+
     try {
       const { messageId } = await this.whatsapp.sendTemplate({
         to,
@@ -65,11 +70,7 @@ export class WhatsappReminderSender extends ReminderSender {
         language: isConfirmation
           ? this.cfg.confirmationTemplateLang
           : this.cfg.templateLang,
-        bodyParams: [
-          client.name,
-          formatServiceDate(date, this.timeZone),
-          reminder.message,
-        ].map(sanitizeParam),
+        bodyParams: bodyParams.map(sanitizeParam),
         ...(isConfirmation && {
           buttonPayloads: [confirmPayload(reminder.id)],
         }),

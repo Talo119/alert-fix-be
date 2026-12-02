@@ -293,7 +293,7 @@ private async scheduleConfirmation(orm: Orm, orderId: string, header: OrderHeade
 }
 ```
 
-- `CONFIRMATION_MESSAGE` es una constante en `next-service.ts`, en español, que va en `{{3}}` de la plantilla, p. ej. `'Responde a este mensaje para confirmar tu próximo mantenimiento.'`. El texto final depende de la plantilla aprobada en Meta.
+- `CONFIRMATION_MESSAGE` es una constante en `next-service.ts`, en español, que se guarda en `Reminder.message`, p. ej. `'Responde a este mensaje para confirmar tu próximo mantenimiento.'`. No se envía a WhatsApp: la plantilla de confirmación solo tiene `{{1}}` y `{{2}}` y su texto fijo vive en Meta.
 - `OrderHeader` es `Scalars<Models.public_OrderHeader>`; ya está en `src/reminder/reminder.types.ts`.
 - Si alguna línea de la orden tiene un servicio inactivo (`active: false`), su frecuencia **sí** cuenta: el servicio se prestó.
 
@@ -376,7 +376,7 @@ Es obligatoria: sin ella la app no arranca.
 
 ### 10. Configuración en Meta
 
-Crear la plantilla `confirmacion_proximo_servicio` (Utility, `es`) con los mismos 3 parámetros que `recordatorio_mantenimiento`: `{{1}}` nombre del cliente, `{{2}}` fecha del próximo servicio, `{{3}}` mensaje. Esperar su aprobación. Los botones de respuesta rápida para confirmar se definen en el [spec 13](./13-whatsapp-confirmation-webhook.md).
+Crear la plantilla `confirmacion_proximo_servicio` (Utility, `es`) con 2 parámetros de cuerpo: `{{1}}` nombre del cliente y `{{2}}` fecha del próximo servicio. El resto del texto es fijo en la plantilla; el sender no envía `{{3}}` para los `CONFIRMATION` (Meta responde `#132000` si el número de parámetros no coincide). Esperar su aprobación. Los botones de respuesta rápida para confirmar se definen en el [spec 13](./13-whatsapp-confirmation-webhook.md).
 
 ### 11. Roadmap
 

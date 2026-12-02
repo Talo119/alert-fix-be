@@ -106,7 +106,7 @@ describe('WhatsappReminderSender', () => {
       };
     };
 
-    it('usa la plantilla e idioma de confirmación y nextServiceDate en {{2}}', async () => {
+    it('usa la plantilla e idioma de confirmación, nextServiceDate en {{2}} y sin {{3}}', async () => {
       // 10:00 en Tegucigalpa (UTC-6)
       await sender.send(confirmation(new Date('2027-02-25T16:00:00Z')));
       expect(sendTemplate).toHaveBeenCalledWith({
@@ -116,7 +116,6 @@ describe('WhatsappReminderSender', () => {
         bodyParams: [
           'Ana López',
           'jueves, 25 de febrero, 10:00 a. m.',
-          'Responde para confirmar',
         ],
         buttonPayloads: ['CONFIRM:r1'],
       });
